@@ -109,6 +109,17 @@
   }
   .snapshot:active{transform:scale(.96)}
   .snapshot .snapdot{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(192,131,39,.14)}
+  .refresh{
+    position:relative;
+    flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;
+    border-radius:50%;background:rgba(255,253,247,.9);border:1px solid var(--line2);
+    color:#7C6E5B;box-shadow:0 1px 0 rgba(255,255,255,.8) inset;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .refresh::after{content:"";position:absolute;inset:-5px;border-radius:50%}
+  .refresh svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .refresh:hover{color:#4B433A;background:#fff}
+  .refresh:active{transform:scale(.93)}
 
   .tabs{
     display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
@@ -208,6 +219,7 @@
   .pin[data-part="npay"] .pd{background:#DC9B34}
   .pin[data-part="coupang"] .pd{background:#5570DE}
   .pin[data-part="cart"] .pd{background:#E06A52}
+  .pin[data-part="reviewplace"] .pd{background:#E4708C}
   .pin::after{
     content:"";position:absolute;inset:-1px;border-radius:999px;
     box-shadow:0 0 0 0 rgba(44,39,35,.28);opacity:0;transition:opacity .2s ease;
@@ -480,6 +492,17 @@
     .hdr{margin:0 -16px;border-radius:34px 34px 0 0;padding-top:18px}
     .hero h2{font-size:24px}
   }
+  @media (max-width:400px){
+    .hdr-top{gap:10px}
+  }
+  @media (max-width:380px){
+    .snapshot .sntx{display:none}
+  }
+  @media (max-width:340px){
+    .pin{font-size:10px;padding:5px 8px 5px 7px;gap:4px}
+    .pin .pi{font-size:11px}
+    .pin[data-part="reviewplace"]{left:24%;top:69%}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{animation-duration:.001ms!important;transition-duration:.001ms!important}
@@ -494,10 +517,13 @@
       <div class="appicon" aria-hidden="true">J</div>
       <div class="hdr-txt">
         <h1>Jini Office</h1>
-        <p>지니 · 4개 파트 가동 중</p>
+        <p>지니 · 5개 파트 가동 중</p>
       </div>
       <button class="snapshot" id="snapBtn" type="button" aria-label="스냅샷 기준 시각 보기">
-        <span class="snapdot" aria-hidden="true"></span>SNAPSHOT · 11.30
+        <span class="snapdot" aria-hidden="true"></span><span class="sntx">SNAPSHOT · </span>11.30
+      </button>
+      <button class="refresh" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
       </button>
     </div>
     <nav class="tabs" role="tablist" aria-label="파트 선택">
@@ -506,15 +532,16 @@
       <button class="tab" role="tab" aria-selected="false" data-tab="cart" aria-controls="part-cart"><span class="ti" aria-hidden="true">🛒</span>장바구니</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="npay" aria-controls="part-npay"><span class="ti" aria-hidden="true">🪙</span>N페이·블로그</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="routine" aria-controls="part-routine"><span class="ti" aria-hidden="true">⏰</span>루틴·구독</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="reviewplace" aria-controls="part-reviewplace"><span class="ti" aria-hidden="true">🛍️</span>리뷰플레이스</button>
     </nav>
   </header>
 
   <section class="hero" aria-labelledby="heroTitle">
     <p class="eyebrow">WORKSPACE</p>
-    <h2 id="heroTitle">세진님, 오늘 챙길<br><span class="hl">4개 파트</span>가 준비돼 있어요</h2>
+    <h2 id="heroTitle">세진님, 오늘 챙길<br><span class="hl">5개 파트</span>가 준비돼 있어요</h2>
     <p class="sub">방 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
     <div class="status">
-      <span class="sp green"><span class="d" aria-hidden="true"></span>가동 4파트</span>
+      <span class="sp green"><span class="d" aria-hidden="true"></span>가동 5파트</span>
       <span class="sp coral" id="spDue"><span class="d" aria-hidden="true"></span><span id="dueTodayTxt">오늘 마감 1건</span></span>
       <span class="sp amber"><span class="d" aria-hidden="true"></span>N페이 +97원</span>
     </div>
@@ -522,7 +549,7 @@
 
   <section class="mapcard" aria-labelledby="mapTitle">
     <div class="maphead">
-      <h3 id="mapTitle">ROOM MAP · 4 CORNERS</h3>
+      <h3 id="mapTitle">ROOM MAP · 5 CORNERS</h3>
       <span>핀을 눌러 이동</span>
     </div>
     <div class="room" id="room">
@@ -539,10 +566,13 @@
       <button class="pin" type="button" data-part="cart" style="left:80%;top:72%" aria-label="장바구니·배송 파트 열기">
         <span class="pi" aria-hidden="true">🛒</span>장바구니·배송<span class="pd" aria-hidden="true"></span>
       </button>
+      <button class="pin" type="button" data-part="reviewplace" style="left:20%;top:72%" aria-label="리뷰플레이스 파트 열기">
+        <span class="pi" aria-hidden="true">🛍️</span>리뷰플레이스<span class="pd" aria-hidden="true"></span>
+      </button>
     </div>
     <p class="maphint">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V6.5a2.5 2.5 0 0 1 5 0V11"/><path d="M14 11V8.5a2.5 2.5 0 0 1 5 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.6-2.2l-3.2-4a2.2 2.2 0 0 1 3.4-2.8L9 14"/></svg>
-      4개 핀 중 하나를 누르면 아래에서 그 파트만 모아 볼 수 있어요
+      5개 핀 중 하나를 누르면 아래에서 그 파트만 모아 볼 수 있어요
     </p>
   </section>
 
@@ -845,9 +875,10 @@
       <div class="rows">
         <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>날씨 · 미세먼지</b><span>부산 망미동 · 서울</span></span></div>
         <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>쿠팡 점수 · 장바구니 · 배송</b><span>전날 변화와 오늘 챙길 것</span></span></div>
+        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>리뷰플레이스 매일 10:00 스스/쿠팡 체크</b><span>브리핑과 따로 10:00에 실행 · 구매평만</span></span><span class="rr">매일 10:00</span></div>
       </div>
       <div class="tagrow">
-        <span class="tg green">자동 푸시 ON</span><span class="tg">my-day-preparation</span>
+        <span class="tg green">자동 푸시 ON</span><span class="tg">my-day-preparation</span><span class="tg">매일 10:00 리뷰플레이스</span>
       </div>
     </div>
 
@@ -876,6 +907,76 @@
         </div>
       </div>
       <div class="note"><span class="ni" aria-hidden="true">💳</span><span>어느 쪽으로 정하셨는지 알려 주시면 <b>바로 정리</b>할게요.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 리뷰플레이스 ============ -->
+  <section class="part" id="part-reviewplace" data-part="reviewplace" aria-labelledby="prvTitle">
+    <div class="parthead">
+      <span class="pico peach" aria-hidden="true">🛍️</span>
+      <div class="ptxt">
+        <h3 id="prvTitle">리뷰플레이스</h3>
+        <p>신청 38건 · 발표 대기 6건 · 12/2 출금 입금</p>
+      </div>
+      <span class="pchip wait">입금 대기</span>
+    </div>
+
+    <div class="card">
+      <div class="cap"><b>계정 · 포인트</b><span class="mini">박세진5 · 네이버 로그인</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">포인트 잔액</div><div class="v">250<small>P</small></div><div class="n">출금 신청하고 남은 잔액</div></div>
+        <div class="kpi"><div class="k">출금 신청 중</div><div class="v">10,000<small>P</small></div><div class="n up">12/2(수) 카카오뱅크 입금</div></div>
+      </div>
+      <div class="rows">
+        <div class="row"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>박세진5</b><span>psjin511@naver.com · 네이버 로그인 · 블로그 연동됨</span></span><span class="rr">연동</span></div>
+        <div class="row blue"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>카카오뱅크 출금</b><span>10,000P 신청 완료 · 12/2(수) 약 9,670원 입금 예정</span></span><span class="rr">12/2</span></div>
+      </div>
+      <div class="tagrow">
+        <span class="tg lav">네이버 로그인</span><span class="tg">블로그 연동</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cap"><b>캠패인 현황</b><span class="mini">11/30 기준</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">신청</div><div class="v">38<small>건</small></div><div class="n">지금까지 누적</div></div>
+        <div class="kpi"><div class="k">선정</div><div class="v">0<small>건</small></div><div class="n">아직 선정 없음</div></div>
+        <div class="kpi"><div class="k">발표 대기</div><div class="v">6<small>건</small></div><div class="n">12/1 · 12/3 발표</div></div>
+        <div class="kpi"><div class="k">페널티</div><div class="v">없음</div><div class="n up">미션 위반 없음</div></div>
+      </div>
+      <div class="rows">
+        <div class="row amber"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>내일 12/1 발표 · 4건</b><span>국연사 되지·순대·얼큰순대국밥 3종 · 이명근 국물떡볶이</span></span><span class="rr">4건</span></div>
+        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>3일 뒤 12/3 발표 · 2건</b><span>해피원 핫팩 · 동원 아보카도유</span></span><span class="rr">2건</span></div>
+      </div>
+      <div class="note"><span class="ni" aria-hidden="true">🎟️</span><span>선정되면 마감 안에 구매평 미션을 올려야 해요. <b>페널티 없음</b>은 그대로 유지할게요.</span></div>
+    </div>
+
+    <div class="card">
+      <div class="cap"><b>12/2 입금 확인</b><span class="mini">출금 신청 완료</span></div>
+      <div class="rows">
+        <div class="row coral" data-item-id="reviewplace-withdraw-1202">
+          <button class="chk" type="button" aria-checked="false" aria-label="리뷰플레이스 10,000P 입금 확인 완료 체크">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+          <span class="rt"><b>12/2(수) 리뷰플레이스 10,000P 입금 확인</b><span>카카오뱅크 · 약 9,670원 입금 예정</span></span>
+          <span class="rr">12/2</span>
+          <button class="del" type="button" aria-label="리뷰플레이스 입금 확인 숨기기" title="숨기기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="note"><span class="ni" aria-hidden="true">🏦</span><span>12/2(수)에 <b>약 9,670원</b>이 들어오면 체크해 주세요. 안 들어오면 제가 출금 내역을 다시 확인할게요.</span></div>
+    </div>
+
+    <div class="card">
+      <div class="cap"><b>매일 10:00 자동 체크</b><span class="mini">구매평만</span></div>
+      <div class="rows">
+        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>리뷰플레이스 매일 10:00 스스/쿠팡 체크</b><span>[스스]·[쿠팡] 구매평 캠페인만 · 블로그·릴스·인스타 제외</span></span><span class="rr">매일</span></div>
+      </div>
+      <div class="tagrow">
+        <span class="tg green">매일 10:00</span><span class="tg">[스스]·[쿠팡]</span><span class="tg">구매평만</span>
+      </div>
+      <div class="note"><span class="ni" aria-hidden="true">🔁</span><span>10:00에 새로 뜬 <b>구매평 캠페인</b>을 확인해서 알려드려요. 블로그·릴스·인스타 캠페인은 체크하지 않아요.</span></div>
     </div>
   </section>
 
@@ -1095,7 +1196,7 @@
   drawChart('score');
 
   /* ---------- tabs & pins ---------- */
-  var parts = {coupang:$('#part-coupang'), cart:$('#part-cart'), npay:$('#part-npay'), routine:$('#part-routine')};
+  var parts = {coupang:$('#part-coupang'), cart:$('#part-cart'), npay:$('#part-npay'), routine:$('#part-routine'), reviewplace:$('#part-reviewplace')};
   var dueSec = $('#allParts');
   var tabs = $$('.tab');
   var pins = $$('.pin');
@@ -1402,6 +1503,12 @@
   }
   $('#snapBtn').addEventListener('click', function(){
     say('11.30 07:00에 찍은 스냅샷이에요');
+  });
+
+  /* 새로고침 (홈 화면 앱에는 주소창이 없어서 직접 다시 불러오기) */
+  var refreshBtn = $('#refreshBtn');
+  if(refreshBtn) refreshBtn.addEventListener('click', function(){
+    window.location.replace(window.location.pathname + '?v=' + Date.now());
   });
 
   /* default pin highlight */
