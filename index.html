@@ -530,7 +530,7 @@
     <p class="sub">방 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
     <div class="status">
       <span class="sp green"><span class="d" aria-hidden="true"></span>가동 6파트</span>
-      <span class="sp coral" id="spDue"><span class="d" aria-hidden="true"></span><span id="dueTodayTxt">오늘 마감 1건</span></span>
+      <span class="sp coral" id="spDue"><span class="d" aria-hidden="true"></span><span id="dueTodayTxt">오늘 마감 없음</span></span>
       <span class="sp amber"><span class="d" aria-hidden="true"></span>N페이 +97원</span>
     </div>
   </section>
@@ -575,32 +575,6 @@
     <!-- 액션 항목 규칙: data-item-id 는 스냅샷이 매일 갱신돼도 같은 항목이면 같은 값을 씁니다.
          값을 바꾸면 저장된 완료/숨김 상태와의 연결이 끊깁니다. -->
     <div class="due" id="dueList">
-      <div class="dueitem coral" data-item-id="due-wiper-discount" data-link="wiper-discount" data-count="due" data-deadline="today">
-        <button class="chk" type="button" aria-checked="false" aria-label="다보니 실리콘 와이퍼 완료 체크">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        </button>
-        <button class="duejump" type="button" data-jump="cart">
-          <span class="dico" aria-hidden="true">⏰</span>
-          <span class="dtxt"><b>다보니 실리콘 와이퍼 18,720원</b><span>장바구니에 담김 · 선택 풀린 상태</span></span>
-          <span class="dchip now">오늘 24:00</span>
-        </button>
-        <button class="del" type="button" aria-label="다보니 실리콘 와이퍼 숨기기" title="숨기기">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-      <div class="dueitem amber" data-item-id="due-nowfood-discount" data-link="nowfood-arrival" data-count="due" data-deadline="tomorrow">
-        <button class="chk" type="button" aria-checked="false" aria-label="나우푸드 커큐브레인 완료 체크">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        </button>
-        <button class="duejump" type="button" data-jump="cart">
-          <span class="dico" aria-hidden="true">🛍️</span>
-          <span class="dtxt"><b>나우푸드 커큐브레인 21,990원</b><span>할인 종료 · 도착 12/2로 변경</span></span>
-          <span class="dchip soon">내일 07:00</span>
-        </button>
-        <button class="del" type="button" aria-label="나우푸드 커큐브레인 숨기기" title="숨기기">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
       <div class="dueitem amber" data-item-id="due-npay-oliveyoung" data-link="npay-oliveyoung" data-count="due">
         <button class="chk" type="button" aria-checked="false" aria-label="올리브영 네이버페이 결제 완료 체크">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
@@ -699,69 +673,47 @@
       <span class="pico peach" aria-hidden="true">🛒</span>
       <div class="ptxt">
         <h3 id="pctTitle">장바구니 &amp; 배송</h3>
-        <p>10건 · 97,530원 · 오늘 마감 1건</p>
+        <p>전체 6건 · 선택 5건 52,600원</p>
       </div>
-      <span class="pchip warn">마감 임박</span>
+      <span class="pchip wait">미선택 1건</span>
     </div>
 
     <div class="card">
-      <div class="cap"><b>장바구니 합계</b><span class="mini">선택 10건</span></div>
+      <div class="cap"><b>장바구니 합계</b><span class="mini">전체 6건 중 선택 5건</span></div>
       <div class="kpis">
-        <div class="kpi"><div class="k">선택 합계</div><div class="v">97,530<small>원</small></div><div class="n">식품 250원 쿠폰 적용</div></div>
-        <div class="kpi"><div class="k">미선택</div><div class="v">1<small>건</small></div><div class="n">와이퍼 18,720원</div></div>
+        <div class="kpi"><div class="k">선택 합계</div><div class="v">52,600<small>원</small></div><div class="n">즉시할인 1,000 · 쿠폰 250 적용</div></div>
+        <div class="kpi"><div class="k">미선택</div><div class="v">1<small>건</small></div><div class="n">버팔로봉 13,550원</div></div>
       </div>
       <div class="tagrow">
-        <span class="tg green">로켓프레시 7건 · 51,960원</span>
-        <span class="tg">일반배송 3건 · 45,570원</span>
+        <span class="tg green">로켓프레시 4건 · 39,030원</span>
+        <span class="tg">일반배송 1건 · 13,570원</span>
       </div>
     </div>
 
     <div class="card">
-      <div class="cap"><b>로켓프레시 7건</b><span class="mini">10시 전 주문 시 당일 도착</span></div>
+      <div class="cap"><b>로켓프레시 5건</b><span class="mini">4건 선택 · 내일 새벽 도착</span></div>
       <div class="rgrid">
-        <span><i aria-hidden="true"></i>숙주</span>
-        <span><i aria-hidden="true"></i>넓적당면</span>
+        <span><i aria-hidden="true"></i>버팔로봉 (미선택)</span>
+        <span><i aria-hidden="true"></i>하얀숙주</span>
         <span><i aria-hidden="true"></i>분모자</span>
         <span><i aria-hidden="true"></i>한돈 족발 2.5kg</span>
-        <span><i aria-hidden="true"></i>콩나물</span>
-        <span><i aria-hidden="true"></i>진간장</span>
         <span><i aria-hidden="true"></i>서울우유 요거트</span>
       </div>
     </div>
 
     <div class="card">
-      <div class="cap"><b>일반배송 3건</b><span class="mini">45,570원</span></div>
+      <div class="cap"><b>일반배송 1건</b><span class="mini">13,570원</span></div>
       <div class="rows">
-        <div class="row blue"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>홈스타 배수관 클리너</b><span>오늘 출고</span></span><span class="rr">9,900원</span></div>
-        <div class="row amber" data-item-id="cart-nowfood-arrival" data-link="nowfood-arrival">
-          <button class="chk" type="button" aria-checked="false" aria-label="나우푸드 커큐브레인 배송 변경 확인 완료 체크">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          </button>
-          <span class="rt"><b>나우푸드 커큐브레인</b><span>도착 12/2(수)로 변경</span></span>
-          <span class="rr">21,990원</span>
-          <button class="del" type="button" aria-label="나우푸드 커큐브레인 숨기기" title="숨기기">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-          </button>
-        </div>
-        <div class="row"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>페르디가오 닭다리살</b><span>냉동 · 예약 출고</span></span><span class="rr">13,680원</span></div>
+        <div class="row"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>페르디가오 닭다리살 2kg</b><span>12/2(수) 도착 예정</span></span><span class="rr">13,570원</span></div>
       </div>
     </div>
 
     <div class="card">
-      <div class="cap"><b>미선택 · 할인 마감</b><span class="mini">오늘 24:00</span></div>
+      <div class="cap"><b>미선택 1건</b><span class="mini">결제 금액에서 빠짐</span></div>
       <div class="rows">
-        <div class="row coral" data-item-id="cart-wiper-discount" data-link="wiper-discount">
-          <button class="chk" type="button" aria-checked="false" aria-label="다보니 실리콘 와이퍼 완료 체크">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          </button>
-          <span class="rt"><b>다보니 실리콘 와이퍼</b><span>담김 · 선택 해제 상태</span></span>
-          <span class="rr">18,720원<small>할인가</small></span>
-          <button class="del" type="button" aria-label="다보니 실리콘 와이퍼 숨기기" title="숨기기">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-          </button>
-        </div>
+        <div class="row"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>New 버팔로봉 (냉동) 1kg</b><span>담김 · 체크 해제 상태</span></span><span class="rr">13,550원</span></div>
       </div>
-      <div class="note"><span class="ni" aria-hidden="true">⏰</span><span>오늘 밤 12시가 지나면 <b>할인가로 다시 담을 수 없어요</b>. 결제는 확인을 받고 진행할게요.</span></div>
+      <div class="note"><span class="ni" aria-hidden="true">🛒</span><span>체크하면 주문 예상 금액이 <b>66,150원</b>이 돼요. 결제는 확인을 받고 진행할게요.</span></div>
     </div>
 
     <div class="card">
@@ -1506,7 +1458,7 @@
     toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 2400);
   }
   $('#snapBtn').addEventListener('click', function(){
-    say('11.30 07:00에 찍은 스냅샷이에요');
+    say('11.30 기준 스냅샷이에요 · 장바구니는 23:13에 다시 확인했어요');
   });
 
   /* default pin highlight */
