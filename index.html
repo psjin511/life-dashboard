@@ -528,6 +528,35 @@
   .row.lav .chk{border-color:#D6CBF1}
   .customhost{margin-top:2px}
 
+  /* ============ 12월 일정 ============ */
+  .calcard .cap{margin-bottom:10px}
+  .cal{display:flex;flex-direction:column}
+  .calrow{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-top:1px solid #F6EDDF}
+  .calrow:first-child{border-top:0;padding-top:0}
+  .calrow:last-child{padding-bottom:0}
+  .calday{
+    flex:0 0 44px;width:44px;padding:4px 1px 5px;border-radius:10px;text-align:center;
+    background:#F7F1E5;box-shadow:inset 0 0 0 1px rgba(233,219,193,.55);
+  }
+  .calday b{display:block;font-size:11px;font-weight:800;letter-spacing:-.04em;color:#5A5045;line-height:1.25;white-space:nowrap}
+  .calday small{display:block;margin-top:1px;font-size:9px;font-weight:700;color:#A2947E;letter-spacing:0;line-height:1.2;white-space:nowrap}
+  .calbody{flex:1;min-width:0;padding-top:1px}
+  .calbody b{display:block;font-size:12.2px;font-weight:750;letter-spacing:-.025em;color:#332D27;line-height:1.35;overflow-wrap:anywhere}
+  .calbody span{display:block;margin-top:1px;font-size:10.2px;font-weight:600;color:var(--muted);line-height:1.42;overflow-wrap:anywhere}
+  .calnow{
+    display:inline-block;margin-left:4px;padding:1px 5px;border-radius:6px;vertical-align:1px;
+    background:var(--coral-soft);color:#C5472F;font-size:9px;font-weight:800;font-style:normal;letter-spacing:0;
+  }
+  .calnow.trip{background:var(--blue-soft);color:#3F52C4}
+  .calrow.today .calday{background:var(--coral-soft);box-shadow:inset 0 0 0 1px rgba(240,191,175,.7)}
+  .calrow.today .calday b{color:#C5472F}
+  .calrow.today .calbody b{color:#B4402C}
+  .calrow.trip .calday{background:var(--blue-soft);box-shadow:inset 0 0 0 1px rgba(198,207,247,.75)}
+  .calrow.trip .calday b{color:#3F52C4}
+  .calrow.trip .calbody b{color:#3F52C4}
+  .calrow.off .calday{background:var(--amber-soft);box-shadow:inset 0 0 0 1px rgba(240,224,186,.8)}
+  .calrow.off .calday b{color:#A5701C}
+
   @media (min-width:520px){
     body{padding:26px 0}
     .app{
@@ -587,7 +616,7 @@
     <p class="sub">방 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
     <div class="status">
       <span class="sp green"><span class="d" aria-hidden="true"></span>가동 6파트</span>
-      <span class="sp coral" id="spDue"><span class="d" aria-hidden="true"></span><span id="dueTodayTxt">오늘 마감 2건</span></span>
+      <span class="sp coral" id="spDue"><span class="d" aria-hidden="true"></span><span id="dueTodayTxt">오늘 마감 4건</span></span>
       <span class="sp amber"><span class="d" aria-hidden="true"></span>N페이 1,297원</span>
       <span class="sp"><span class="d" aria-hidden="true" style="background:#4F8FB0;box-shadow:0 0 0 3px rgba(79,143,176,.16)"></span>부산 맑음 10°~18°</span>
     </div>
@@ -685,6 +714,33 @@
           <span class="dchip now">오늘 10:00</span>
         </button>
         <button class="del" type="button" aria-label="로켓프레시 주문 마감 숨기기" title="숨기기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <!-- 12월 일정에서 온 오늘(12/1) 항목 — 날짜가 바뀌면 이 두 항목을 그날 일정으로 교체합니다. -->
+      <div class="dueitem green" data-item-id="cal-1201-pay" data-count="due" data-deadline="today">
+        <button class="chk" type="button" aria-checked="false" aria-label="급여 제출일 완료 체크">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+        <span class="duejump">
+          <span class="dico" aria-hidden="true">💸</span>
+          <span class="dtxt"><b>급여 제출일</b><span>12/1(화) 일정 · 오늘 챙기기</span></span>
+          <span class="dchip">오늘</span>
+        </span>
+        <button class="del" type="button" aria-label="급여 제출일 숨기기" title="숨기기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="dueitem" data-item-id="cal-1201-meet" data-count="due" data-deadline="today">
+        <button class="chk" type="button" aria-checked="false" aria-label="지인 약속 완료 체크">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+        <span class="duejump">
+          <span class="dico" aria-hidden="true">🤝</span>
+          <span class="dtxt"><b>지인 약속</b><span>12/1(화) 일정 · 오늘 챙기기</span></span>
+          <span class="dchip">오늘</span>
+        </span>
+        <button class="del" type="button" aria-label="지인 약속 숨기기" title="숨기기">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
@@ -960,9 +1016,76 @@
       <span class="pico blue" aria-hidden="true">⏰</span>
       <div class="ptxt">
         <h3 id="prTitle">루틴 &amp; 구독</h3>
-        <p>매일 07:10 브리핑 · 구독 점검 2건</p>
+        <p>12월 일정 · 07:10 브리핑 · 구독 2건</p>
       </div>
       <span class="pchip lav">준비됨</span>
+    </div>
+
+    <div class="card calcard">
+      <div class="cap"><b>📅 12월 일정</b><span class="mini">12/1 기준 · 공개용</span></div>
+      <div class="cal">
+        <div class="calrow today">
+          <span class="calday"><b>12/1</b><small>화</small></span>
+          <div class="calbody"><b>급여 제출일 · 지인 약속<i class="calnow">오늘</i></b><span>오늘 챙길 일 2개</span></div>
+        </div>
+        <div class="calrow">
+          <span class="calday"><b>12/2</b><small>수</small></span>
+          <div class="calbody"><b>알바</b><span>~12/3(목)</span></div>
+        </div>
+        <div class="calrow">
+          <span class="calday"><b>12/4</b><small>금</small></span>
+          <div class="calbody"><b>지인 약속</b></div>
+        </div>
+        <div class="calrow">
+          <span class="calday"><b>12/5</b><small>토</small></span>
+          <div class="calbody"><b>김장 일정</b><span>~12/6(일)</span></div>
+        </div>
+        <div class="calrow">
+          <span class="calday"><b>12/6</b><small>일</small></span>
+          <div class="calbody"><b>지방 일정</b><span>~12/7(월)</span></div>
+        </div>
+        <div class="calrow">
+          <span class="calday"><b>12/9</b><small>수</small></span>
+          <div class="calbody"><b>개인 일정</b><span>~12/11(금) · 9~10일은 알바 병행</span></div>
+        </div>
+        <div class="calrow trip">
+          <span class="calday"><b>12/12</b><small>토</small></span>
+          <div class="calbody"><b>✈️ 도쿄 여행<i class="calnow trip">D-11</i></b><span>~12/15(화) · 3박 4일</span></div>
+        </div>
+        <div class="calrow">
+          <span class="calday"><b>12/16</b><small>수</small></span>
+          <div class="calbody"><b>알바</b><span>~12/17(목)</span></div>
+        </div>
+        <div class="calrow">
+          <span class="calday"><b>12/18</b><small>금</small></span>
+          <div class="calbody"><b>기사 발표</b><span>지방 일정 ~12/20 · 지인 약속</span></div>
+        </div>
+        <div class="calrow">
+          <span class="calday"><b>12/19</b><small>토</small></span>
+          <div class="calbody"><b>지인 약속</b></div>
+        </div>
+        <div class="calrow">
+          <span class="calday"><b>12/23</b><small>수</small></span>
+          <div class="calbody"><b>알바</b><span>~12/24(목)</span></div>
+        </div>
+        <div class="calrow off">
+          <span class="calday"><b>12/25</b><small>금</small></span>
+          <div class="calbody"><b>크리스마스</b><span>공휴일</span></div>
+        </div>
+        <div class="calrow">
+          <span class="calday"><b>12/29</b><small>화</small></span>
+          <div class="calbody"><b>기관 방문 일정</b></div>
+        </div>
+        <div class="calrow">
+          <span class="calday"><b>12/30</b><small>수</small></span>
+          <div class="calbody"><b>알바</b><span>~12/31(목)</span></div>
+        </div>
+        <div class="calrow off">
+          <span class="calday"><b>1/1</b><small>금</small></span>
+          <div class="calbody"><b>신정</b><span>2027년 · 공휴일</span></div>
+        </div>
+      </div>
+      <div class="note"><span class="ni" aria-hidden="true">🔒</span><span>공개 화면이라 <b>이름·장소</b>는 빼고 일정만 적었어요.</span></div>
     </div>
 
     <div class="card">
