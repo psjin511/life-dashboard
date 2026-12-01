@@ -470,6 +470,63 @@
     transition:opacity .22s ease,transform .22s ease;z-index:60;white-space:nowrap;
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.action{pointer-events:auto;display:flex;align-items:center;gap:9px;padding-right:8px}
+  .toast .tundo{
+    flex:0 0 auto;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.16);
+    color:#fff;font-size:11px;font-weight:800;letter-spacing:-.01em;
+  }
+  .toast .tundo:hover{background:rgba(255,255,255,.28)}
+
+  /* ============ 직접 추가 (내가 적는 할 일) ============ */
+  .addwrap{margin-top:9px}
+  .addbar{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:11px 12px;border-radius:16px;
+    border:1.5px dashed #E4D5BC;background:rgba(255,253,248,.82);
+    font-size:12px;font-weight:750;color:#8E7E66;letter-spacing:-.015em;
+    transition:background .16s ease,border-color .16s ease,color .16s ease,transform .15s ease;
+  }
+  .addbar svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;transition:transform .22s ease}
+  .addbar:hover{background:#FFFDF8;border-color:#DCC9A8;color:#6B5C48}
+  .addbar:active{transform:scale(.985)}
+  .addbar[aria-expanded="true"]{border-style:solid;border-color:#DCC9A8;background:#FFFDF8;color:#4B433A}
+  .addbar[aria-expanded="true"] svg{transform:rotate(45deg)}
+  .addform{
+    display:grid;gap:7px;margin-top:8px;padding:12px;
+    border-radius:18px;background:var(--card2);border:1px solid var(--line);
+    box-shadow:var(--shadow-sm);
+  }
+  .afinput{
+    width:100%;padding:10px 11px;border-radius:12px;border:1px solid var(--line2);
+    background:#fff;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);
+    letter-spacing:-.015em;-webkit-appearance:none;appearance:none;
+  }
+  .afinput::placeholder{color:#B5A895;font-weight:600}
+  .afinput:focus{outline:none;border-color:#C6CFF7;box-shadow:0 0 0 3px rgba(85,112,222,.13)}
+  .afparts{display:flex;flex-wrap:wrap;gap:5px}
+  .afp{
+    padding:6px 10px;border-radius:999px;background:#F7F1E5;border:1px solid #EFE4D1;
+    font-size:11px;font-weight:750;color:#8A7B65;letter-spacing:-.01em;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .afp[aria-pressed="true"]{background:#2C2723;border-color:#2C2723;color:#fff}
+  .afactions{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:1px}
+  .afcancel{padding:9px 12px;border-radius:12px;font-size:11.5px;font-weight:750;color:#94856F}
+  .afsubmit{
+    padding:9px 17px;border-radius:12px;background:#3F8F62;color:#fff;
+    font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 6px 14px rgba(63,143,98,.24);transition:background .16s ease,box-shadow .16s ease;
+  }
+  .afsubmit[disabled]{background:#E7DDCB;color:#B1A491;box-shadow:none;cursor:default}
+  .customcap{
+    display:flex;align-items:center;gap:6px;margin:13px 4px 6px;
+    font-size:10px;font-weight:800;letter-spacing:.14em;color:#AE9E86;text-transform:uppercase;
+  }
+  .customcap b{font-weight:800;color:#8C7A60;letter-spacing:-.01em;font-size:10.5px;text-transform:none}
+  .customcap span{font-size:10px;font-weight:750;color:#B7AA96;letter-spacing:0}
+  .dchip.mine{background:var(--lav-soft);color:#6E5BB4}
+  .row.lav .chk{border-color:#D6CBF1}
+  .customhost{margin-top:2px}
 
   @media (min-width:520px){
     body{padding:26px 0}
@@ -572,6 +629,35 @@
     <div class="sechead">
       <h3>오늘 마감 <small>· 챙길 일</small></h3>
       <span id="dueMeta">12.1 기준</span>
+    </div>
+    <!-- 직접 추가: 사용자가 적은 일은 이 브라우저의 localStorage(sejin-room.v1.customItems)에만 저장됩니다.
+         매일 아침 자동 갱신이 덮어써도 항목이 남도록 addwrap / customSec 블록과 스크립트의 '직접 추가한 할 일' 모듈은 지우지 말고 그대로 두세요. -->
+    <div class="addwrap">
+      <button class="addbar" type="button" id="addToggle" aria-expanded="false" aria-controls="addForm">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="abl">할 일 추가</span>
+      </button>
+      <form class="addform" id="addForm" hidden novalidate>
+        <input class="afinput" id="afTitle" type="text" maxlength="60" placeholder="할 일을 한 줄로" autocomplete="off" enterkeyhint="done" aria-label="할 일 제목">
+        <input class="afinput" id="afNote" type="text" maxlength="60" placeholder="짧은 메모 (선택)" autocomplete="off" enterkeyhint="done" aria-label="짧은 메모">
+        <div class="afparts" id="afParts" role="group" aria-label="어느 파트에 넣을지">
+          <button class="afp" type="button" data-addpart="today" aria-pressed="true">📌 오늘</button>
+          <button class="afp" type="button" data-addpart="coupang" aria-pressed="false">⭐ 쿠팡</button>
+          <button class="afp" type="button" data-addpart="cart" aria-pressed="false">🛒 장바구니</button>
+          <button class="afp" type="button" data-addpart="npay" aria-pressed="false">🪙 N페이</button>
+          <button class="afp" type="button" data-addpart="blog" aria-pressed="false">✍️ 블로그</button>
+          <button class="afp" type="button" data-addpart="routine" aria-pressed="false">⏰ 루틴</button>
+          <button class="afp" type="button" data-addpart="reviewplace" aria-pressed="false">🛍️ 리뷰플레이스</button>
+        </div>
+        <div class="afactions">
+          <button class="afcancel" type="button" id="afCancel">취소</button>
+          <button class="afsubmit" type="submit" id="afSubmit" disabled>추가</button>
+        </div>
+      </form>
+    </div>
+    <div class="customsec" id="customSec" hidden>
+      <div class="customcap"><b>내가 추가한 할 일</b><span id="customCount">0</span></div>
+      <div class="due" id="customList"></div>
     </div>
     <!-- 액션 항목 규칙: data-item-id 는 스냅샷이 매일 갱신돼도 같은 항목이면 같은 값을 씁니다.
          값을 바꾸면 저장된 완료/숨김 상태와의 연결이 끊깁니다. -->
@@ -1313,6 +1399,19 @@
       set: function(k, v){
         if(!ok) return;
         try{ window.localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
+      },
+      raw: function(k, def){
+        if(!ok) return def;
+        try{
+          var raw = window.localStorage.getItem(k);
+          if(!raw) return def;
+          var v = JSON.parse(raw);
+          return (v === null || typeof v === 'undefined') ? def : v;
+        }catch(e){ return def; }
+      },
+      save: function(k, v){
+        if(!ok) return;
+        try{ window.localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
       }
     };
   })();
@@ -1333,7 +1432,7 @@
     return (el.getAttribute('data-link') || el.getAttribute('data-item-id') || '').trim();
   }
 
-  $$('[data-item-id]').forEach(function(el){
+  function collectItems(){ $$('[data-item-id]').forEach(function(el){
     var id = (el.getAttribute('data-item-id') || '').trim();
     var key = keyOf(el);
     if(!id || !key) return;
@@ -1348,8 +1447,236 @@
     (byKey[key] = byKey[key] || []).push(it);
     if(!has(KEYS, key)) KEYS.push(key);
     if(chk) chk.addEventListener('click', function(e){ e.stopPropagation(); toggleKey(key); });
-    if(del) del.addEventListener('click', function(e){ e.stopPropagation(); hideKey(key); });
-  });
+    /* 직접 추가한 항목의 ×는 숨기기가 아니라 삭제입니다 (아래 모듈에서 따로 연결) */
+    if(del && el.getAttribute('data-item-del') !== 'delete'){
+      del.addEventListener('click', function(e){ e.stopPropagation(); hideKey(key); });
+    }
+  }); }
+
+  collectItems();
+
+  /* ---------- 직접 추가한 할 일: sejin-room.v1.customItems (localStorage) ----------
+     매일 아침 자동 갱신이 index.html을 갱신해도 이 저장 키와 아래 블록은 건드리지 않습니다. */
+  var LSC = 'sejin-room.v1.customItems';
+  var PARTMETA = {
+    today:   {label:'오늘 할 일',    short:'오늘',       ico:'📌', cls:''},
+    coupang: {label:'쿠팡 리뷰',     short:'쿠팡',       ico:'⭐', cls:'blue'},
+    cart:    {label:'장바구니·배송', short:'장바구니',   ico:'🛒', cls:'coral'},
+    npay:    {label:'N페이',        short:'N페이',      ico:'🪙', cls:'amber'},
+    blog:    {label:'네이버 블로그',  short:'블로그',     ico:'✍️', cls:'lav'},
+    routine: {label:'루틴·구독',     short:'루틴',       ico:'⏰', cls:'green'},
+    reviewplace:{label:'리뷰플레이스',short:'리뷰플레이스', ico:'🛍️', cls:'amber'}
+  };
+  var PARTKEYS = ['coupang','cart','npay','blog','routine','reviewplace'];
+  var CHK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var DEL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function normPart(p){ return Object.prototype.hasOwnProperty.call(PARTMETA, p) ? p : 'today'; }
+  function customKey(it){ return 'custom-' + it.id; }
+  function stamp(ts){
+    var d = new Date(typeof ts === 'number' ? ts : Date.now());
+    if(isNaN(d.getTime())) return '';
+    return (d.getMonth() + 1) + '/' + d.getDate();
+  }
+
+  var customItems = [];
+  (function loadCustom(){
+    var raw = ls.raw(LSC, []);
+    if(!Array.isArray(raw)) return;
+    raw.forEach(function(x){
+      if(!x || typeof x.id !== 'string' || typeof x.title !== 'string') return;
+      var title = x.title.replace(/\s+/g, ' ').trim();
+      if(!title) return;
+      var id = x.id.replace(/[^a-zA-Z0-9]/g, '').slice(0, 24);
+      var dup = false;
+      customItems.forEach(function(o){ if(o.id === id) dup = true; });
+      if(!id || dup) id = uid();
+      customItems.push({
+        id: id,
+        title: title.slice(0, 80),
+        note: typeof x.note === 'string' ? x.note.replace(/\s+/g, ' ').trim().slice(0, 80) : '',
+        part: normPart(x.part),
+        createdAt: typeof x.createdAt === 'number' ? x.createdAt : Date.now()
+      });
+    });
+  })();
+
+  /* 파트 카드 안에도 같은 항목이 보이도록 각 파트 머리 아래에 자리를 만듭니다 */
+  var hosts = {};
+  (function buildHosts(){
+    PARTKEYS.forEach(function(k){
+      var sec = $('#part-' + k);
+      if(!sec) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'customhost';
+      wrap.setAttribute('data-customhost', k);
+      wrap.hidden = true;
+      var head = sec.querySelector('.parthead');
+      if(head && head.parentNode === sec) sec.insertBefore(wrap, head.nextSibling);
+      else sec.insertBefore(wrap, sec.firstChild);
+      hosts[k] = wrap;
+    });
+  })();
+
+  function mainItemHTML(it){
+    var m = PARTMETA[it.part];
+    var isToday = it.part === 'today';
+    var sub = it.note || (isToday ? stamp(it.createdAt) + ' 직접 추가' : m.label + ' · 직접 추가');
+    var inner = '<span class="dico" aria-hidden="true">' + m.ico + '</span>' +
+      '<span class="dtxt"><b>' + esc(it.title) + '</b><span>' + esc(sub) + '</span></span>' +
+      '<span class="dchip mine">' + esc(m.short) + '</span>';
+    var body = isToday
+      ? '<span class="duejump">' + inner + '</span>'
+      : '<button class="duejump" type="button" data-custom-jump="' + it.part + '">' + inner + '</button>';
+    return '<div class="dueitem customitem" data-item-id="custom-' + it.id + '" data-link="custom-' + it.id + '"' +
+      ' data-count="' + (isToday ? 'due' : 'custom') + '"' + (isToday ? ' data-deadline="today"' : '') +
+      ' data-item-del="delete">' +
+      '<button class="chk" type="button" aria-checked="false" aria-label="' + esc(it.title) + ' 완료 체크">' + CHK_SVG + '</button>' +
+      body +
+      '<button class="del" type="button" aria-label="' + esc(it.title) + ' 삭제" title="삭제">' + DEL_SVG + '</button>' +
+      '</div>';
+  }
+
+  function partRowHTML(it){
+    var m = PARTMETA[it.part];
+    return '<div class="row ' + m.cls + '" data-item-id="custom-' + it.id + '-in-' + it.part + '"' +
+      ' data-link="custom-' + it.id + '" data-count="custom" data-item-del="delete">' +
+      '<button class="chk" type="button" aria-checked="false" aria-label="' + esc(it.title) + ' 완료 체크">' + CHK_SVG + '</button>' +
+      '<span class="rt"><b>' + esc(it.title) + '</b><span>' + esc(it.note || stamp(it.createdAt) + ' 직접 추가') + '</span></span>' +
+      '<button class="del" type="button" aria-label="' + esc(it.title) + ' 삭제" title="삭제">' + DEL_SVG + '</button>' +
+      '</div>';
+  }
+
+  function renderCustom(){
+    var list = $('#customList'), sec = $('#customSec'), cnt = $('#customCount');
+    if(!list) return;
+    list.innerHTML = customItems.map(function(it){ return mainItemHTML(it); }).join('');
+    if(sec) sec.hidden = customItems.length === 0;
+    if(cnt) cnt.textContent = customItems.length ? customItems.length + '개' : '';
+    PARTKEYS.forEach(function(k){
+      var host = hosts[k];
+      if(!host) return;
+      var mine = customItems.filter(function(it){ return it.part === k; });
+      if(!mine.length){
+        host.hidden = true;
+        host.innerHTML = '';
+        return;
+      }
+      host.innerHTML = '<div class="card customcard"><div class="cap"><b>내가 추가한 일</b>' +
+        '<span class="mini">' + mine.length + '개</span></div>' +
+        '<div class="rows">' + mine.map(function(it){ return partRowHTML(it); }).join('') + '</div></div>';
+      host.hidden = false;
+    });
+  }
+
+  function bindCustomControls(){
+    $$('[data-item-del="delete"] .del').forEach(function(btn){
+      if(btn.getAttribute('data-bound')) return;
+      btn.setAttribute('data-bound', '1');
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var holder = btn.closest('[data-link]');
+        if(holder) removeCustom(holder.getAttribute('data-link'));
+      });
+    });
+    $$('[data-custom-jump]').forEach(function(btn){
+      if(btn.getAttribute('data-bound')) return;
+      btn.setAttribute('data-bound', '1');
+      btn.addEventListener('click', function(){ choose(btn.getAttribute('data-custom-jump'), true); });
+    });
+  }
+
+  function syncCustom(){
+    renderCustom();
+    collectItems();
+    bindCustomControls();
+    ITEMS.forEach(paint);
+    updateCounts();
+  }
+
+  /* 폼 */
+  var afForm = $('#addForm'), afToggle = $('#addToggle'), afTitle = $('#afTitle'),
+      afNote = $('#afNote'), afSubmit = $('#afSubmit'), afCancel = $('#afCancel'), afParts = $('#afParts'),
+      afLabel = afToggle ? afToggle.querySelector('.abl') : null;
+  var draftPart = 'today';
+
+  function openForm(open){
+    if(!afForm || !afToggle) return;
+    afForm.hidden = !open;
+    afToggle.setAttribute('aria-expanded', String(open));
+    if(afLabel) afLabel.textContent = open ? '접기' : '할 일 추가';
+    if(open && afTitle) setTimeout(function(){ try{ afTitle.focus(); }catch(e){} }, 70);
+  }
+
+  function pickPart(part){
+    draftPart = normPart(part);
+    if(!afParts) return;
+    $$('[data-addpart]', afParts).forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-addpart') === draftPart));
+    });
+  }
+
+  function addCustom(){
+    if(!afTitle) return;
+    var title = (afTitle.value || '').replace(/\s+/g, ' ').trim();
+    if(!title){ try{ afTitle.focus(); }catch(e){} return; }
+    var note = (afNote && afNote.value ? afNote.value : '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var it = { id: uid(), title: title.slice(0, 80), note: note, part: draftPart, createdAt: Date.now() };
+    customItems = [it].concat(customItems);
+    ls.save(LSC, customItems);
+    afTitle.value = '';
+    if(afNote) afNote.value = '';
+    if(afSubmit) afSubmit.disabled = true;
+    pickPart('today');
+    openForm(false);
+    syncCustom();
+    say('추가했어요 · ' + PARTMETA[it.part].label);
+  }
+
+  function removeCustom(key){
+    var idx = -1;
+    customItems.forEach(function(it, i){ if(customKey(it) === key) idx = i; });
+    if(idx < 0) return;
+    var removed = customItems[idx];
+    customItems = customItems.filter(function(it, i){ return i !== idx; });
+    ls.save(LSC, customItems);
+    if(has(checkedKeys, key)){ checkedKeys = drop(checkedKeys, key); ls.set(LSK.c, checkedKeys); }
+    if(has(hiddenKeys, key)){ hiddenKeys = drop(hiddenKeys, key); ls.set(LSK.h, hiddenKeys); }
+    ITEMS = ITEMS.filter(function(it){ return it.key !== key; });
+    delete byKey[key];
+    KEYS = KEYS.filter(function(k){ return k !== key; });
+    syncCustom();
+    sayUndo('삭제했어요', function(){
+      customItems = customItems.slice(0, idx).concat([removed], customItems.slice(idx));
+      ls.save(LSC, customItems);
+      syncCustom();
+      say('되살렸어요');
+    });
+  }
+
+  (function bindAddForm(){
+    if(afToggle) afToggle.addEventListener('click', function(){ openForm(afForm.hidden); });
+    if(afCancel) afCancel.addEventListener('click', function(){ openForm(false); });
+    if(afForm) afForm.addEventListener('submit', function(e){ e.preventDefault(); addCustom(); });
+    if(afTitle){
+      afTitle.addEventListener('input', function(){ if(afSubmit) afSubmit.disabled = !afTitle.value.trim(); });
+      afTitle.addEventListener('keydown', function(e){
+        if(e.key === 'Escape'){ e.preventDefault(); openForm(false); }
+      });
+    }
+    if(afNote) afNote.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ e.preventDefault(); openForm(false); }
+    });
+    if(afParts) afParts.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-addpart]') : null;
+      if(b) pickPart(b.getAttribute('data-addpart'));
+    });
+  })();
+
+  renderCustom();
+  collectItems();
+  bindCustomControls();
 
   /* 이번 스냅샷에 없는 저장 키는 정리 (다음 갱신에서 엉뚱한 항목이 숨겨지지 않도록) */
   (function prune(){
@@ -1446,6 +1773,7 @@
   }
 
   function resetAll(){
+    /* 직접 추가한 항목은 삭제와 별개라 여기서 지우지 않습니다 */
     checkedKeys = []; hiddenKeys = [];
     ls.set(LSK.c, checkedKeys);
     ls.set(LSK.h, hiddenKeys);
@@ -1527,9 +1855,31 @@
   var toast = $('#toast'), toastTimer = null;
   function say(msg){
     toast.textContent = msg;
+    toast.classList.remove('action');
     toast.classList.add('on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 2400);
+  }
+  /* 되돌리기 버튼이 붙은 토스트 (직접 추가한 항목 삭제 직후) */
+  function sayUndo(msg, fn){
+    toast.textContent = '';
+    var t = document.createElement('span');
+    t.textContent = msg;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tundo';
+    b.textContent = '되돌리기';
+    b.addEventListener('click', function(){
+      toast.classList.remove('on');
+      toast.classList.remove('action');
+      clearTimeout(toastTimer);
+      fn();
+    });
+    toast.appendChild(t);
+    toast.appendChild(b);
+    toast.classList.add('action', 'on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); toast.classList.remove('action'); }, 5200);
   }
   $('#snapBtn').addEventListener('click', function(){
     say('12.1 11:30 스냅샷이에요 · 쿠팡 리뷰 5건 반영 완료');
