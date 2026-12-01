@@ -1050,7 +1050,7 @@
         </div>
         <div class="calrow trip">
           <span class="calday"><b>12/12</b><small>토</small></span>
-          <div class="calbody"><b>✈️ 도쿄 여행<i class="calnow trip">D-11</i></b><span>~12/15(화) · 3박 4일</span></div>
+          <div class="calbody"><b>✈️ 도쿄 여행<i class="calnow trip" data-dday="2026-12-12">D-11</i></b><span>~12/15(화) · 3박 4일</span></div>
         </div>
         <div class="calrow">
           <span class="calday"><b>12/16</b><small>수</small></span>
@@ -2013,6 +2013,26 @@
 
   window.addEventListener('resize', function(){ /* chart is viewBox-scaled */ });
 
+})();
+</script>
+<script>
+/* 날짜 칩의 D-day는 화면을 열 때마다 계산합니다 (data-dday="YYYY-MM-DD"). 지난 날짜면 숨깁니다. */
+(function(){
+  'use strict';
+  var els = document.querySelectorAll('[data-dday]');
+  if(!els.length) return;
+  var now = new Date(); now.setHours(0,0,0,0);
+  Array.prototype.forEach.call(els, function(el){
+    var p = (el.getAttribute('data-dday') || '').split('-');
+    if(p.length !== 3) return;
+    var t = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if(isNaN(t.getTime())) return;
+    t.setHours(0,0,0,0);
+    var d = Math.round((t.getTime() - now.getTime()) / 86400000);
+    if(d > 0) el.textContent = 'D-' + d;
+    else if(d === 0) el.textContent = 'D-DAY';
+    else el.hidden = true;
+  });
 })();
 </script>
 </body>
