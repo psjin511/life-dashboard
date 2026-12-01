@@ -593,10 +593,10 @@
       <div class="appicon" aria-hidden="true">J</div>
       <div class="hdr-txt">
         <h1>Jini Office</h1>
-        <p>지니 · 12/1(화) 11:30 기준</p>
+        <p>지니 · 12/2(수) 07:10 기준</p>
       </div>
       <button class="snapshot" id="snapBtn" type="button" aria-label="스냅샷 기준 시각 보기">
-        <span class="snapdot" aria-hidden="true"></span><span class="sntx">SNAPSHOT · </span>12.01
+        <span class="snapdot" aria-hidden="true"></span><span class="sntx">SNAPSHOT · </span>12.02
       </button>
     </div>
     <nav class="tabs" role="tablist" aria-label="파트 선택">
@@ -616,9 +616,9 @@
     <p class="sub">방 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
     <div class="status">
       <span class="sp green"><span class="d" aria-hidden="true"></span>가동 6파트</span>
-      <span class="sp coral" id="spDue"><span class="d" aria-hidden="true"></span><span id="dueTodayTxt">오늘 마감 4건</span></span>
-      <span class="sp amber"><span class="d" aria-hidden="true"></span>N페이 1,297원</span>
-      <span class="sp"><span class="d" aria-hidden="true" style="background:#4F8FB0;box-shadow:0 0 0 3px rgba(79,143,176,.16)"></span>부산 맑음 10°~18°</span>
+      <span class="sp coral" id="spDue"><span class="d" aria-hidden="true"></span><span id="dueTodayTxt">오늘 마감 3건</span></span>
+      <span class="sp amber"><span class="d" aria-hidden="true"></span>N페이 1,397원</span>
+      <span class="sp"><span class="d" aria-hidden="true" style="background:#4F8FB0;box-shadow:0 0 0 3px rgba(79,143,176,.16)"></span>부산 흐림 9°~18°</span>
     </div>
   </section>
 
@@ -657,7 +657,7 @@
   <section class="duesec" id="allParts">
     <div class="sechead">
       <h3>오늘 마감 <small>· 챙길 일</small></h3>
-      <span id="dueMeta">12.1 기준</span>
+      <span id="dueMeta">12.2 기준</span>
     </div>
     <!-- 직접 추가: 사용자가 적은 일은 이 브라우저의 localStorage(sejin-room.v1.customItems)에만 저장됩니다.
          매일 아침 자동 갱신이 덮어써도 항목이 남도록 addwrap / customSec 블록과 스크립트의 '직접 추가한 할 일' 모듈은 지우지 말고 그대로 두세요. -->
@@ -691,56 +691,43 @@
     <!-- 액션 항목 규칙: data-item-id 는 스냅샷이 매일 갱신돼도 같은 항목이면 같은 값을 씁니다.
          값을 바꾸면 저장된 완료/숨김 상태와의 연결이 끊깁니다. -->
     <div class="due" id="dueList">
-      <div class="dueitem amber" data-item-id="due-npay-oliveyoung" data-link="npay-oliveyoung" data-count="due" data-deadline="today">
-        <button class="chk" type="button" aria-checked="false" aria-label="올리브영 네이버페이 결제 완료 체크">
+      <div class="dueitem amber" data-item-id="due-npay-gs25" data-link="npay-gs25" data-count="due" data-deadline="today">
+        <button class="chk" type="button" aria-checked="false" aria-label="GS25 네이버페이 QR 결제 완료 체크">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
         </button>
         <button class="duejump" type="button" data-jump="npay">
           <span class="dico" aria-hidden="true">🪙</span>
-          <span class="dtxt"><b>올리브영 네이버페이 결제</b><span>6만원↑ 결제 시 최대 4,010원 · 오늘 14:00 마감</span></span>
+          <span class="dtxt"><b>GS25 네이버페이 QR 결제</b><span>6만원↑ 2,780원 적립 · 오늘 14:00 마감</span></span>
           <span class="dchip now">오늘 14:00</span>
         </button>
-        <button class="del" type="button" aria-label="올리브영 N페이 결제 숨기기" title="숨기기">
+        <button class="del" type="button" aria-label="GS25 N페이 결제 숨기기" title="숨기기">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <div class="dueitem coral" data-item-id="due-rocketfresh-1201" data-link="cart-rocketfresh" data-count="due" data-deadline="today">
+      <div class="dueitem coral" data-item-id="due-rocketfresh-1202" data-link="cart-rocketfresh" data-count="due" data-deadline="today">
         <button class="chk" type="button" aria-checked="false" aria-label="로켓프레시 주문 마감 확인 체크">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
         </button>
         <button class="duejump" type="button" data-jump="cart">
           <span class="dico" aria-hidden="true">🛒</span>
-          <span class="dtxt"><b>로켓프레시 4건 주문 마감</b><span>10:00 전에 주문하면 오늘 밤 8시 전 도착 · 39,280원</span></span>
+          <span class="dtxt"><b>로켓프레시 10:00 주문 마감</b><span>장바구니 6건 전부 미선택 · 전체 선택하면 66,960원</span></span>
           <span class="dchip now">오늘 10:00</span>
         </button>
         <button class="del" type="button" aria-label="로켓프레시 주문 마감 숨기기" title="숨기기">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <!-- 12월 일정에서 온 오늘(12/1) 항목 — 날짜가 바뀌면 이 두 항목을 그날 일정으로 교체합니다. -->
-      <div class="dueitem green" data-item-id="cal-1201-pay" data-count="due" data-deadline="today">
-        <button class="chk" type="button" aria-checked="false" aria-label="급여 제출일 완료 체크">
+      <!-- 12월 일정에서 온 오늘(12/2) 항목 — 날짜가 바뀌면 이 항목을 그날 일정으로 교체합니다. -->
+      <div class="dueitem green" data-item-id="cal-1202-work" data-count="due" data-deadline="today">
+        <button class="chk" type="button" aria-checked="false" aria-label="알바 완료 체크">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
         </button>
         <span class="duejump">
-          <span class="dico" aria-hidden="true">💸</span>
-          <span class="dtxt"><b>급여 제출일</b><span>12/1(화) 일정 · 오늘 챙기기</span></span>
+          <span class="dico" aria-hidden="true">💼</span>
+          <span class="dtxt"><b>알바</b><span>12/2(수) 일정 · 오늘 챙기기</span></span>
           <span class="dchip">오늘</span>
         </span>
-        <button class="del" type="button" aria-label="급여 제출일 숨기기" title="숨기기">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-      <div class="dueitem" data-item-id="cal-1201-meet" data-count="due" data-deadline="today">
-        <button class="chk" type="button" aria-checked="false" aria-label="지인 약속 완료 체크">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        </button>
-        <span class="duejump">
-          <span class="dico" aria-hidden="true">🤝</span>
-          <span class="dtxt"><b>지인 약속</b><span>12/1(화) 일정 · 오늘 챙기기</span></span>
-          <span class="dchip">오늘</span>
-        </span>
-        <button class="del" type="button" aria-label="지인 약속 숨기기" title="숨기기">
+        <button class="del" type="button" aria-label="알바 숨기기" title="숨기기">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
@@ -811,7 +798,7 @@
           </button>
         </div>
       </div>
-      <div class="note"><span class="ni" aria-hidden="true">💡</span><span>오늘 5건을 올려서 <b>+3,000점</b>이 들어왔어요(건당 600점, 떡국떡은 본문 수정 +177 포함). 이제 9월 배송분 <b>제습기 1건</b>만 남았어요.</span></div>
+      <div class="note"><span class="ni" aria-hidden="true">💡</span><span>12/1에 5건을 올려서 <b>+3,000점</b>이 들어왔어요(건당 600점, 떡국떡은 본문 수정 +177 포함). 이제 9월 배송분 <b>제습기 1건</b>만 남았어요.</span></div>
     </div>
 
     <div class="card">
@@ -829,59 +816,53 @@
       <span class="pico peach" aria-hidden="true">🛒</span>
       <div class="ptxt">
         <h3 id="pctTitle">장바구니 &amp; 배송</h3>
-        <p>전체 6건 · 선택 5건 52,850원</p>
+        <p>전체 6건 · 선택 0건 0원</p>
       </div>
-      <span class="pchip wait">미선택 1건</span>
+      <span class="pchip wait">전부 미선택</span>
     </div>
 
     <div class="card">
-      <div class="cap"><b>장바구니 합계</b><span class="mini">전체 6건 중 선택 5건</span></div>
+      <div class="cap"><b>장바구니 합계</b><span class="mini">전체 6건 · 아침에 선택이 풀려 있음</span></div>
       <div class="kpis">
-        <div class="kpi"><div class="k">선택 합계</div><div class="v">52,850<small>원</small></div><div class="n">즉시할인 1,000 · 쿠폰 없음</div></div>
-        <div class="kpi"><div class="k">미선택</div><div class="v">1<small>건</small></div><div class="n">버팔로봉 13,550원</div></div>
+        <div class="kpi"><div class="k">선택 합계</div><div class="v">0<small>원</small></div><div class="n">6건 모두 체크 해제</div></div>
+        <div class="kpi"><div class="k">전체 선택 시</div><div class="v">66,960<small>원</small></div><div class="n">즉시할인 1,000 · 쿠폰 없음</div></div>
       </div>
       <div class="tagrow">
         <span class="tg green">로켓프레시 4건 · 39,280원</span>
-        <span class="tg">일반배송 1건 · 13,570원</span>
+        <span class="tg">일반배송 2건 · 27,680원</span>
       </div>
     </div>
 
     <div class="card">
-      <div class="cap"><b>로켓프레시 4건</b><span class="mini">10:00 전 주문 → 오늘 밤 8시 전 도착</span></div>
+      <div class="cap"><b>로켓프레시 4건 · 39,280원</b><span class="mini">10:00 전 주문 → 오늘 밤 8시 전 도착</span></div>
       <div class="rgrid">
-        <span><i aria-hidden="true"></i>하얀숙주 500g</span>
-        <span><i aria-hidden="true"></i>다원분모자 250g</span>
-        <span><i aria-hidden="true"></i>한돈 족발 2.5kg</span>
-        <span><i aria-hidden="true"></i>서울우유 요거트 1.8L</span>
+        <span><i aria-hidden="true"></i>하얀숙주 500g · 1,550원</span>
+        <span><i aria-hidden="true"></i>다원분모자 250g · 1,850원</span>
+        <span><i aria-hidden="true"></i>한돈 족발 2.5kg · 28,900원</span>
+        <span><i aria-hidden="true"></i>서울우유 요거트 1.8L · 6,980원</span>
       </div>
-      <div class="note"><span class="ni" aria-hidden="true">⏰</span><span><b>오전 10:00까지</b> 주문해야 오늘 밤 8시 전에 와요. 결제는 확인 받고 진행할게요.</span></div>
+      <div class="note"><span class="ni" aria-hidden="true">⏰</span><span><b>오전 10:00까지</b> 주문해야 오늘 밤 8시 전에 와요. 지금은 6건 모두 체크가 풀려 있어서 먼저 선택해야 해요. 결제는 확인 받고 진행할게요.</span></div>
     </div>
 
     <div class="card">
-      <div class="cap"><b>일반배송 1건</b><span class="mini">13,570원</span></div>
+      <div class="cap"><b>일반배송 2건</b><span class="mini">27,680원</span></div>
       <div class="rows">
-        <div class="row"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>페르디가오 순살닭다리살 2kg</b><span>12/2(수) 도착 예정</span></span><span class="rr">13,570원</span></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="cap"><b>미선택 1건</b><span class="mini">결제 금액에서 빠짐</span></div>
-      <div class="rows">
+        <div class="row"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>페르디가오 순살닭다리살 2kg</b><span>내일(12/3 목) 도착 예정 · 어제 13,570원에서 +560</span></span><span class="rr">14,130원</span></div>
         <div class="row"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>New 버팔로봉 (냉동) 1kg</b><span>담김 · 체크 해제 상태</span></span><span class="rr">13,550원</span></div>
       </div>
-      <div class="note"><span class="ni" aria-hidden="true">🛒</span><span>체크하면 주문 예상 금액이 <b>66,400원</b>이 돼요. 결제는 확인을 받고 진행할게요.</span></div>
+      <div class="note"><span class="ni" aria-hidden="true">🛒</span><span>6건을 모두 체크하면 주문 예상 금액이 <b>66,960원</b>이 돼요. 결제는 확인을 받고 진행할게요.</span></div>
     </div>
 
     <div class="card">
-      <div class="cap"><b>11/30 주문 5건 도착</b><span class="mini">24,380원 · 오늘 새벽 문 앞</span></div>
+      <div class="cap"><b>11/30 주문 5건 도착</b><span class="mini">24,380원 · 12/1 새벽 문 앞</span></div>
       <div class="rows">
-        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>곰곰 찜용 콩나물 500g</b><span>11/30 주문 · 오늘 새벽 배송완료</span></span><span class="rr">1,410원</span></div>
-        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>천미방 넓적당면 300g ×3</b><span>11/30 주문 · 오늘 새벽 배송완료</span></span><span class="rr">6,500원</span></div>
-        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>신라면 120g ×10</b><span>11/30 주문 · 오늘 새벽 배송완료</span></span><span class="rr">7,470원</span></div>
-        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>곰곰 쌀 떡국떡 1kg</b><span>11/30 주문 · 오늘 새벽 배송완료</span></span><span class="rr">3,980원</span></div>
-        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>햇살담은 진간장 1.7L</b><span>11/30 주문 · 오늘 새벽 배송완료</span></span><span class="rr">5,020원</span></div>
+        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>곰곰 찜용 콩나물 500g</b><span>11/30 주문 · 12/1 새벽 배송완료</span></span><span class="rr">1,410원</span></div>
+        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>천미방 넓적당면 300g ×3</b><span>11/30 주문 · 12/1 새벽 배송완료</span></span><span class="rr">6,500원</span></div>
+        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>신라면 120g ×10</b><span>11/30 주문 · 12/1 새벽 배송완료</span></span><span class="rr">7,470원</span></div>
+        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>곰곰 쌀 떡국떡 1kg</b><span>11/30 주문 · 12/1 새벽 배송완료</span></span><span class="rr">3,980원</span></div>
+        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>햇살담은 진간장 1.7L</b><span>11/30 주문 · 12/1 새벽 배송완료</span></span><span class="rr">5,020원</span></div>
       </div>
-      <div class="note"><span class="ni" aria-hidden="true">📦</span><span>다섯 건 다 <b>문 앞에 도착</b>했고, 후기 5건도 오늘 오전에 다 올렸어요.</span></div>
+      <div class="note"><span class="ni" aria-hidden="true">📦</span><span>다섯 건 다 <b>문 앞에 도착</b>했고, 후기 5건도 12/1 오전에 다 올렸어요.</span></div>
     </div>
 
     <div class="card">
@@ -899,43 +880,43 @@
       <span class="pico butter" aria-hidden="true">🪙</span>
       <div class="ptxt">
         <h3 id="pnTitle">네이버페이</h3>
-        <p>매일 14:00 뽑기 · 올리브영 결제 오늘 마감</p>
+        <p>매일 14:00 뽑기 · GS25 결제 오늘 14:00 마감</p>
       </div>
       <span class="pchip">가동 중</span>
     </div>
 
     <div class="card">
-      <div class="cap"><b>네이버페이 포인트 뽑기</b><span class="mini">네이버 본계정 · 11/30 기준</span></div>
+      <div class="cap"><b>네이버페이 포인트 뽑기</b><span class="mini">네이버 본계정 · 12/2 기준</span></div>
       <div class="kpis">
-        <div class="kpi"><div class="k">어제 적립</div><div class="v">+97<small>원</small></div><div class="n up">현장결제 67 + 클릭 30</div></div>
-        <div class="kpi"><div class="k">포인트 잔액</div><div class="v">1,297<small>원</small></div><div class="n up">1,200 → 1,297</div></div>
+        <div class="kpi"><div class="k">포인트 잔액</div><div class="v">1,397<small>원</small></div><div class="n up">12/1 14:08 이후 변동 없음</div></div>
+        <div class="kpi"><div class="k">네이버페이 머니</div><div class="v">6,351<small>원</small></div><div class="n">포인트와 따로 쌓이는 잔액</div></div>
       </div>
       <div class="rows">
-        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>현장결제 뽑기 · 포인트 스탬프</b><span>11월 미뽑기 0건 · 3개/50개</span></span><span class="rr">67원</span></div>
-        <div class="row blue"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>클릭 15원 적립</b><span>캐롯 · 샤크닌자 2건</span></span><span class="rr">30원</span></div>
-        <div class="row"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>네이버페이 머니</b><span>포인트와 따로 쌓이는 잔액</span></span><span class="rr">6,351원</span></div>
+        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>브랜드뽑기 · 현장결제 뽑기</b><span>선착순 14:00 · 하루 한 번</span></span><span class="rr">매일</span></div>
+        <div class="row blue"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>클릭 15원 적립</b><span>남은 13건</span></span><span class="rr">15원</span></div>
+        <div class="row"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>럭키볼</b><span>네이버페이 앱에서만 열려요</span></span><span class="rr">앱</span></div>
       </div>
-      <div class="note"><span class="ni" aria-hidden="true">🪙</span><span>클릭 15원 적립은 <b>13건</b>이 남아 있어요. <b>럭키볼</b>은 네이버페이 앱에서만 열려요.</span></div>
+      <div class="note"><span class="ni" aria-hidden="true">🪙</span><span>오늘은 <b>GS25 당첨분</b>을 챙기는 날이에요. 결제는 14:00까지, 적립은 결제 후 2~3일에 들어와요.</span></div>
     </div>
 
     <div class="card">
-      <div class="cap"><b>올리브영 당첨 · 결제 대기</b><span class="mini">12/1 14:00 전</span></div>
+      <div class="cap"><b>GS25 당첨 · 결제 대기</b><span class="mini">오늘 14:00 전</span></div>
       <div class="rows">
-        <div class="row amber" data-item-id="npay-oliveyoung" data-link="npay-oliveyoung">
-          <button class="chk" type="button" aria-checked="false" aria-label="올리브영 네이버페이 결제 완료 체크">
+        <div class="row amber" data-item-id="npay-gs25" data-link="npay-gs25">
+          <button class="chk" type="button" aria-checked="false" aria-label="GS25 네이버페이 QR 결제 완료 체크">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
           </button>
-          <span class="rt"><b>올리브영에서 네이버페이로 결제</b><span>6만원 이상 결제하면 최대 4,010원 적립</span></span>
-          <span class="rr">4,010원</span>
-          <button class="del" type="button" aria-label="올리브영 N페이 결제 숨기기" title="숨기기">
+          <span class="rt"><b>GS25에서 네이버페이 QR로 결제</b><span>6만원 이상 결제하면 2,780원 적립</span></span>
+          <span class="rr">2,780원</span>
+          <button class="del" type="button" aria-label="GS25 N페이 결제 숨기기" title="숨기기">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </button>
         </div>
       </div>
       <div class="tagrow">
-        <span class="tg amber">1만원+ 1,670원</span><span class="tg amber">3만원+ 2,170원</span><span class="tg amber">6만원+ 4,010원</span>
+        <span class="tg amber">1만원+ 1,160원</span><span class="tg amber">3만원+ 1,510원</span><span class="tg amber">6만원+ 2,780원</span>
       </div>
-      <div class="note"><span class="ni" aria-hidden="true">⏰</span><span>뽑은 계정(<b>네이버 본계정</b>)으로 <b>12/1 14:00까지</b> 결제해야 포인트가 들어와요. 브랜드뽑기는 하루 한 번만 뽑을 수 있어요.</span></div>
+      <div class="note"><span class="ni" aria-hidden="true">⏰</span><span>뽑은 계정(<b>네이버 본계정</b>)으로 <b>오늘 14:00까지</b> 결제해야 포인트가 들어와요. 네이버앱·네이버페이앱 QR 현장결제만 되고 일부 매장·택배·공공요금은 빠져요.</span></div>
     </div>
 
     <div class="card">
@@ -947,7 +928,7 @@
       <div class="tagrow">
         <span class="tg green">매일 14:00</span><span class="tg">편의점·카페·생활 우선</span><span class="tg">올리브영 제외</span>
       </div>
-      <div class="note"><span class="ni" aria-hidden="true">🔁</span><span>오늘 14:00부터는 <b>올리브영을 빼고 편의점·카페·생활 브랜드</b>를 먼저 뽑아요. 선착순이 마감됐으면 보너스 뽑기로 대체해요.</span></div>
+      <div class="note"><span class="ni" aria-hidden="true">🔁</span><span>매일 14:00에는 <b>올리브영을 빼고 편의점·카페·생활 브랜드</b>를 먼저 뽑아요. 선착순이 마감됐으면 보너스 뽑기로 대체해요.</span></div>
     </div>
   </section>
 
@@ -957,13 +938,13 @@
       <span class="pico lav" aria-hidden="true">✍️</span>
       <div class="ptxt">
         <h3 id="pbTitle">네이버 블로그</h3>
-        <p>발행 4건 · 임시저장 0건 · 새 댓글 1</p>
+        <p>발행 4건 · 임시저장 0건 · 이웃 4명 · 댓글 1</p>
       </div>
       <span class="pchip lav">발행 완료</span>
     </div>
 
     <div class="card">
-      <div class="cap"><b>새 댓글 1건</b><span class="mini">뉼리 글 · 11/30 23:43</span></div>
+      <div class="cap"><b>댓글 1건</b><span class="mini">뉼리 글 · 11/30 23:43 · 12/1 이후 신규 0</span></div>
       <div class="rows">
         <div class="row amber" data-item-id="blog-comment-nini">
           <button class="chk" type="button" aria-checked="false" aria-label="니니님 댓글 답글 완료 체크">
@@ -984,10 +965,10 @@
       <div class="rows">
         <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>부산 광안리 · 뉼리</b><span>11/30 발행 · 8.8MB</span></span><span class="rr">공개</span></div>
         <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>부산 금정구 · 로스팅웨어부산</b><span>11/30 발행 · 3.5MB</span></span><span class="rr">공개</span></div>
-        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>울산 간절곶 · 그릿비 서생점</b><span>11/30 발행 · 4.6MB</span></span><span class="rr">공개</span></div>
+        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>간절곶 · 그릿비 서생점</b><span>11/30 발행 · 4.6MB</span></span><span class="rr">공개</span></div>
         <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>부산 · 가배향화</b><span>11/30 발행 · 3.5MB</span></span><span class="rr">공개</span></div>
       </div>
-      <div class="note"><span class="ni" aria-hidden="true">✍️</span><span>어젯밤 임시저장 2건이 발행으로 넘어가서 <b>임시저장은 0건</b>이에요. 이웃 1명 · 공감 1 · 댓글 1.</span></div>
+      <div class="note"><span class="ni" aria-hidden="true">✍️</span><span>어젯밤 임시저장 2건이 발행으로 넘어가서 <b>임시저장은 0건</b>이에요. 이웃 <b>4명</b> · 공감 1 · 댓글 1.</span></div>
     </div>
 
     <div class="card">
@@ -1022,15 +1003,15 @@
     </div>
 
     <div class="card calcard">
-      <div class="cap"><b>📅 12월 일정</b><span class="mini">12/1 기준 · 공개용</span></div>
+      <div class="cap"><b>📅 12월 일정</b><span class="mini">12/2 기준 · 공개용</span></div>
       <div class="cal">
-        <div class="calrow today">
-          <span class="calday"><b>12/1</b><small>화</small></span>
-          <div class="calbody"><b>급여 제출일 · 지인 약속<i class="calnow">오늘</i></b><span>오늘 챙길 일 2개</span></div>
-        </div>
         <div class="calrow">
+          <span class="calday"><b>12/1</b><small>화</small></span>
+          <div class="calbody"><b>급여 제출일 · 지인 약속</b><span>지난 일정</span></div>
+        </div>
+        <div class="calrow today">
           <span class="calday"><b>12/2</b><small>수</small></span>
-          <div class="calbody"><b>알바</b><span>~12/3(목)</span></div>
+          <div class="calbody"><b>알바<i class="calnow">오늘</i></b><span>~12/3(목) · 오늘 챙길 일 1개</span></div>
         </div>
         <div class="calrow">
           <span class="calday"><b>12/4</b><small>금</small></span>
@@ -1091,7 +1072,7 @@
     <div class="card">
       <div class="cap"><b>매일 07:10 아침 브리핑</b><span class="mini">자동 실행 중</span></div>
       <div class="rows">
-        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>날씨 · 미세먼지</b><span>부산 맑음 10°~18° · 미세먼지 보통</span></span></div>
+        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>날씨 · 미세먼지</b><span>부산 9°~18° · 밤 비 · 미세먼지 보통</span></span></div>
         <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>쿠팡 점수 · 장바구니 · 배송</b><span>전날 변화와 오늘 챙길 것</span></span></div>
         <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>리뷰플레이스 매일 10:00 스스/쿠팡 체크</b><span>브리핑과 따로 10:00에 실행 · 구매평만</span></span><span class="rr">매일 10:00</span></div>
       </div>
@@ -1101,13 +1082,13 @@
     </div>
 
     <div class="card">
-      <div class="cap"><b>오늘 날씨</b><span class="mini">부산 · 12/1(화)</span></div>
+      <div class="cap"><b>오늘 날씨</b><span class="mini">부산 · 12/2(수)</span></div>
       <div class="kpis">
-        <div class="kpi"><div class="k">기온</div><div class="v">10~18<small>°</small></div><div class="n">맑음 · 강수 0%</div></div>
-        <div class="kpi"><div class="k">미세먼지</div><div class="v">보통</div><div class="n">PM10 41 · PM2.5 18</div></div>
+        <div class="kpi"><div class="k">기온</div><div class="v">9~18<small>°</small></div><div class="n">낮 흐림 · 밤 22시부터 비</div></div>
+        <div class="kpi"><div class="k">미세먼지</div><div class="v">보통</div><div class="n">PM10 38 · PM2.5 30</div></div>
       </div>
       <div class="tagrow">
-        <span class="tg">12/2 밤 비 30%</span><span class="tg">주 후반 내내 비</span>
+        <span class="tg">22시 이슬비 33% → 23시 비 40%</span><span class="tg">12/3 이슬비 79%</span><span class="tg">12/5 비 85%</span>
       </div>
     </div>
 
@@ -1145,7 +1126,7 @@
       <span class="pico peach" aria-hidden="true">🛍️</span>
       <div class="ptxt">
         <h3 id="prvTitle">리뷰플레이스</h3>
-        <p>신청 38건 · 발표 대기 6건 · 12/2 출금 입금</p>
+        <p>신청 43건 · 발표 대기 7건 · 12/2 출금 입금</p>
       </div>
       <span class="pchip wait">입금 대기</span>
     </div>
@@ -1154,11 +1135,11 @@
       <div class="cap"><b>계정 · 포인트</b><span class="mini">연결 계정 · 네이버 로그인</span></div>
       <div class="kpis">
         <div class="kpi"><div class="k">포인트 잔액</div><div class="v">250<small>P</small></div><div class="n">출금 신청하고 남은 잔액</div></div>
-        <div class="kpi"><div class="k">출금 신청 중</div><div class="v">10,000<small>P</small></div><div class="n up">12/2(수) 계좌 입금</div></div>
+        <div class="kpi"><div class="k">출금 신청 중</div><div class="v">10,000<small>P</small></div><div class="n">12/2 입금 예정 · 아직 '신청'</div></div>
       </div>
       <div class="rows">
         <div class="row"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>네이버 본계정</b><span>네이버 로그인 · 블로그 연동됨</span></span><span class="rr">연동</span></div>
-        <div class="row blue"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>계좌 입금</b><span>10,000P 신청 완료 · 12/2(수) 약 9,670원 입금 예정</span></span><span class="rr">12/2</span></div>
+        <div class="row blue"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>계좌 입금</b><span>11/30 신청 · 12/2(수) 약 9,670원 입금 예정</span></span><span class="rr">12/2</span></div>
       </div>
       <div class="tagrow">
         <span class="tg lav">네이버 로그인</span><span class="tg">블로그 연동</span>
@@ -1166,16 +1147,18 @@
     </div>
 
     <div class="card">
-      <div class="cap"><b>캠패인 현황</b><span class="mini">12/1 기준</span></div>
+      <div class="cap"><b>캠패인 현황</b><span class="mini">12/2 기준</span></div>
       <div class="kpis">
-        <div class="kpi"><div class="k">신청</div><div class="v">38<small>건</small></div><div class="n">지금까지 누적</div></div>
+        <div class="kpi"><div class="k">신청</div><div class="v">43<small>건</small></div><div class="n">11/30 38건에서 +5</div></div>
         <div class="kpi"><div class="k">선정</div><div class="v">0<small>건</small></div><div class="n">아직 선정 없음</div></div>
-        <div class="kpi"><div class="k">발표 대기</div><div class="v">6<small>건</small></div><div class="n">12/1 · 12/3 발표</div></div>
+        <div class="kpi"><div class="k">발표 대기</div><div class="v">7<small>건</small></div><div class="n">오늘 1 · 12/3 2 · 그 밖 4</div></div>
         <div class="kpi"><div class="k">페널티</div><div class="v">없음</div><div class="n up">미션 위반 없음</div></div>
       </div>
       <div class="rows">
-        <div class="row amber"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>오늘 12/1 발표 · 4건</b><span>국연사 되지·순대·얼큰순대국밥 3종 · 이명근 국물떡볶이</span></span><span class="rr">4건</span></div>
-        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>12/3 발표 · 2건</b><span>해피원 핫팩 · 동원 아보카도유</span></span><span class="rr">2건</span></div>
+        <div class="row coral"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>12/1 발표 결과 · 선정 0건</b><span>국밥 3건은 모집종료·미선정 · 떡볶이는 12/4로 연기</span></span><span class="rr">0건</span></div>
+        <div class="row amber"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>오늘 12/2 발표 · 1건</b><span>이영자 알곤이 동태 14,400P</span></span><span class="rr">1건</span></div>
+        <div class="row green"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>12/3 발표 · 2건</b><span>해피원 핫팩 10차 · 동원 아보카도유</span></span><span class="rr">2건</span></div>
+        <div class="row"><span class="rbul" aria-hidden="true"></span><span class="rt"><b>그 밖에 발표 대기 · 4건</b><span>버닝포뮬러 · 아늑앳홈 · 테이스튠 · 이명근 떡볶이(12/4)</span></span><span class="rr">4건</span></div>
       </div>
       <div class="note"><span class="ni" aria-hidden="true">🎟️</span><span>선정되면 마감 안에 구매평 미션을 올려야 해요. <b>페널티 없음</b>은 그대로 유지할게요.</span></div>
     </div>
@@ -1187,14 +1170,14 @@
           <button class="chk" type="button" aria-checked="false" aria-label="리뷰플레이스 10,000P 입금 확인 완료 체크">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
           </button>
-          <span class="rt"><b>12/2(수) 리뷰플레이스 10,000P 입금 확인</b><span>계좌 입금 · 약 9,670원 입금 예정</span></span>
+          <span class="rt"><b>12/2(수) 리뷰플레이스 10,000P 입금 확인</b><span>계좌 입금 · 약 9,670원 · 아침 기준 아직 '신청' 상태</span></span>
           <span class="rr">12/2</span>
           <button class="del" type="button" aria-label="리뷰플레이스 입금 확인 숨기기" title="숨기기">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </button>
         </div>
       </div>
-      <div class="note"><span class="ni" aria-hidden="true">🏦</span><span>12/2(수)에 <b>약 9,670원</b>이 들어오면 체크해 주세요. 안 들어오면 제가 출금 내역을 다시 확인할게요.</span></div>
+      <div class="note"><span class="ni" aria-hidden="true">🏦</span><span>오늘(12/2) <b>약 9,670원</b>이 들어오면 체크해 주세요. 오후까지 '신청' 그대로면 제가 출금 내역을 다시 확인하고 1:1 문의까지 준비할게요.</span></div>
     </div>
 
     <div class="card">
@@ -1210,7 +1193,7 @@
   </section>
 
   <p class="foot">
-    <b>2026년 12월 1일 11:30 스냅샷</b> · 매일 아침 브리핑으로 갱신돼요<br>
+    <b>2026년 12월 2일 07:10 스냅샷</b> · 매일 아침 브리핑으로 갱신돼요<br>
     지니의 생활 대시보드
   </p>
 </div>
@@ -1951,7 +1934,7 @@
     var spDue = $('#spDue'), spTxt = $('#dueTodayTxt'), meta = $('#dueMeta');
     if(spTxt) spTxt.textContent = today ? '오늘 마감 ' + today + '건' : '오늘 마감 없음';
     if(spDue) spDue.classList.toggle('clear', today === 0);
-    if(meta) meta.innerHTML = '남은 <b>' + due + '</b>건 · 12.1 기준';
+    if(meta) meta.innerHTML = '남은 <b>' + due + '</b>건 · 12.2 기준';
     var cp = $('#cpRemain'); if(cp) cp.textContent = String(activeIn('coupang-review'));
     var empty = $('#dueEmpty'); if(empty) empty.hidden = (due > 0);
     renderTray();
@@ -2005,7 +1988,7 @@
     toastTimer = setTimeout(function(){ toast.classList.remove('on'); toast.classList.remove('action'); }, 5200);
   }
   $('#snapBtn').addEventListener('click', function(){
-    say('12.1 11:30 스냅샷이에요 · 쿠팡 리뷰 5건 반영 완료');
+    say('12.2 07:10 스냅샷이에요 · 장바구니·N페이·리뷰플레이스 갱신');
   });
 
   /* default pin highlight */
